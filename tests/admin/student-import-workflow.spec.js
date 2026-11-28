@@ -6,7 +6,7 @@ test('Admin imports a valid synthetic CSV and sees persisted enrollment', async 
   const marker='QA-IMPORT-'+randomUUID();
   await login(page,'admin');
   await page.goto('frontend/admin/upload_students.php');
-  await page.locator('#studentsFile').setInputFiles({name:'synthetic-students.csv',mimeType:'text/csv',buffer:Buffer.from('SchoolID,FullName,Program,Email,EnrollmentStatus\n'+marker+',QA Import Synthetic,BSIT,qa-import@example.invalid,Enrolled\n')});
+  await page.locator('#studentsFile').setInputFiles({name:'synthetic-students.csv',mimeType:'text/csv',buffer:Buffer.from('SchoolID,FullName,Program,Email,EnrollmentStatus\n'+marker+',QA Import Synthetic,BSIT,qa-import-'+marker+'@example.invalid,Enrolled\n')});
   await page.locator('#academicYear').fill('2026-2027');
   await page.locator('#semester').selectOption('1st Semester');
   const pending=page.waitForResponse(r=>r.url().endsWith('/import_students.php'));

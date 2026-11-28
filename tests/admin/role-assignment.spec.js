@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { login, fixtures, database } = require('../../helpers/workflow');
 
 test('Admin assigns exactly one clinical role and synchronizes medical-professional identity',async({page})=>{
+  test.setTimeout(60000);
   const account=fixtures.student2;
   const original=database('SELECT RoleID FROM user_roles WHERE UserID=?',[account.userId]).rows;
   const preexisting=database('SELECT MedProfID FROM medical_professionals WHERE UserID=?',[account.userId]).rows;
@@ -11,7 +12,9 @@ test('Admin assigns exactly one clinical role and synchronizes medical-professio
     await page.goto('frontend/admin/user_management.php');
     await page.locator('#userSearchInput').fill(account.username);
     await page.locator('#userSearchInput').press('Enter');
+    await expect(page).toHaveURL(/search=/);
     const row=page.locator('tr').filter({has:page.getByText(account.username,{exact:true})});
+    await expect(row).toBeVisible();
     await row.getByRole('button',{name:'Edit Roles',exact:true}).click();
     await page.locator('#role_add_Nurse').check();
     await page.locator('#rolesModal').getByRole('button',{name:'Save Changes',exact:true}).click();

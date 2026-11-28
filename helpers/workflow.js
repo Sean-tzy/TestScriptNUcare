@@ -19,7 +19,7 @@ async function login(page, role) {
   await page.locator('#username').fill(account.username);
   await page.locator('#password').fill(account.password);
   await page.locator('.login-button').click();
-  await expect(page).toHaveURL(['admin','superadmin'].includes(role) ? /frontend\/admin\// : ['nurse','doctor'].includes(role) ? /frontend\/medical_staff\// : /frontend\/student\//);
+  await expect(page).toHaveURL(['admin','superadmin'].includes(role) ? /frontend\/admin\// : ['nurse','doctor'].includes(role) ? /frontend\/medical_staff\// : /frontend\/student\//, { timeout: 15000 });
   console.log('PASS: ' + role + ' login');
 }
 

@@ -48,7 +48,7 @@ test('Visible cross-role booking: nurse opens schedule, student books, nurse app
       await nurse.locator('#nextWeek').click();
       await nurse.locator('[data-booking-id="' + bookingId + '"]').click();
       await expect(nurse.locator('#bookingContent')).toContainText(marker);
-      await nurse.getByRole('button',{name:'Accept / Decline',exact:true}).click();
+      await nurse.locator('#bookingContent .btn-accept-inline').click();
       const response = nurse.waitForResponse(r => r.url().includes('/schedule.ajax.php') && r.request().method() === 'POST');
       await nurse.locator('#btnAcceptBooking').click();
       expect((await (await response).json()).status).toBe('ok');

@@ -6,6 +6,7 @@ $dst=new PDO('mysql:host=localhost;dbname='.$db.';charset=utf8mb4','root','',[PD
 $dst->exec('SET FOREIGN_KEY_CHECKS=0');
 foreach($src->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN) as $table){$ddl=$src->query('SHOW CREATE TABLE `'.$table.'`')->fetch(PDO::FETCH_NUM)[1];$ddl=preg_replace('/AUTO_INCREMENT=\d+/','AUTO_INCREMENT=1',$ddl);$dst->exec($ddl);}
 foreach(['roles','modules','permissions','role_permissions','programs','attachment_document_types'] as $table){foreach($src->query('SELECT * FROM `'.$table.'`') as $row){$q=$dst->prepare('INSERT INTO `'.$table.'` (`'.implode('`,`',array_keys($row)).'`) VALUES ('.implode(',',array_fill(0,count($row),'?')).')');$q->execute(array_values($row));}}
+$dst->exec("ALTER TABLE school_people MODIFY Sex ENUM('Male','Female') NULL DEFAULT NULL");
 $dst->exec('SET FOREIGN_KEY_CHECKS=1');
 $fixtures=['database'=>$db,'run'=>$run,'baseURL'=>'http://localhost:8097/NUcare_Health_system/'];
 foreach(['admin'=>'Admin','nurse'=>'Nurse','student'=>'Student','student2'=>'Student','registration'=>'Student'] as $key=>$role){
@@ -20,6 +21,7 @@ foreach(['admin'=>'Admin','nurse'=>'Nurse','student'=>'Student','student2'=>'Stu
  $dst->prepare("INSERT INTO patients_info (UserID,contact_no,gender,birth_date,age,address) VALUES (?,'09000000000','Male','2000-01-01',26,'Synthetic QA address')")->execute([$uid]);
 }
 $runtime=__DIR__.'/../.qa-runtime/NUcare_Health_system';
+@mkdir(__DIR__.'/../.qa-runtime/sessions',0777,true);
 foreach(['database/config/db_pdo.php','database/config/db.php','backend/models/db_connect.php'] as $f){$p=$runtime.'/'.$f;file_put_contents($p,str_replace("'nucaredb'", "'".$db."'",file_get_contents($p)));}
 @mkdir(__DIR__.'/../test-data/private',0777,true);
 file_put_contents(__DIR__.'/../test-data/private/fixtures.json',json_encode($fixtures,JSON_PRETTY_PRINT));
