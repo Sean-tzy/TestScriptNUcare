@@ -1,0 +1,33 @@
+const { test, expect } = require('@playwright/test');
+const { login, database } = require('../../helpers/workflow');
+
+test('Reports filters, totals, search, date validation, and real PDF export', async ({ page }) => {
+  test.setTimeout(120000);
+  await login(page,'nurse');
+  await page.goto('frontend/medical_staff/reports/reports.php');
+  await expect(page.locator('#printBtn')).toBeEnabled();
+  await page.locator('#dateRange').selectOption('custom');
+  await page.locator('#dateFrom').fill('2000-01-01');
+  await page.locator('#dateTo').fill('2099-12-31');
+  const pending=page.waitForResponse(r=>r.url().endsWith('/medical_staff_reports.ajax.php'));
+  await page.locator('#generateBtn').click();
+  const body=await (await pending).json();
+  expect(body.ok).toBeTruthy();
+  const count=Number(database('SELECT COUNT(*) AS total FROM clinic_transactions').rows[0].total);
+  expect(body.pagination.totalRows).toBe(count);
+  await expect(page.locator('#totalTag')).toContainText(String(count));
+  const pdf=await page.request.post('backend/print-output/medical_staff_report_output.php',{form:{payload:JSON.stringify({report_type:'consultation_report',date_range:'custom',date_from:'2000-01-01',date_to:'2099-12-31',status:'',search:''})}});
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()['content-type']).toContain('application/pdf');
+  expect((await pdf.body()).subarray(0,5).toString()).toBe('%PDF-');
+  await page.locator('#searchInput').fill('NO-MATCH-QA-'+Date.now());
+  const search=page.waitForResponse(r=>r.url().endsWith('/medical_staff_reports.ajax.php'));
+  await page.locator('#searchBtn').click();
+  expect((await (await search).json()).pagination.totalRows).toBe(0);
+  await expect(page.locator('#reportBody')).toContainText('No matching records');
+  await page.locator('#dateFrom').fill('2030-01-01');
+  await page.locator('#dateTo').fill('2020-01-01');
+  await page.locator('#generateBtn').click();
+  await expect(page.locator('#reportError')).toContainText('valid start and end dates');
+  await expect(page.locator('#printBtn')).toBeDisabled();
+});

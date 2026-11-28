@@ -1,0 +1,29 @@
+{
+  "name": "auto-testsccript",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:all": "playwright test",
+    "test:headed": "node scripts/run-visible.cjs",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:admin": "playwright test tests/admin",
+    "test:nurse": "playwright test tests/nurse",
+    "test:student": "playwright test tests/student",
+    "test:security": "playwright test tests/security",
+    "test:regression": "playwright test tests/regression",
+    "test:e2e": "playwright test tests/end-to-end",
+    "test:demo": "node scripts/run-demo.cjs",
+    "test:medicine": "playwright test tests/nurse/medicine.spec.js --headed --workers=1",
+    "test:visible": "node scripts/run-visible.cjs",
+    "test:resume": "playwright test --last-failed --headed --workers=1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6"
+  }
+}

@@ -1,0 +1,442 @@
+# NU CARE HEALTH SYSTEM — COMPLETE AUTOMATED QA & END-TO-END TESTING
+
+Act as a senior QA automation engineer, software tester, and business logic analyst. Fully inspect and test my existing NU Care Health System using Playwright.
+
+Do not merely generate sample scripts or a testing plan. Implement, execute, debug, and finalize the actual automated testing framework.
+
+## 1. PROJECT ENVIRONMENT
+
+Application:
+`C:\xampp\htdocs\NUcare_Health_system`
+
+Existing Playwright workspace:
+`C:\Auto TestSCcript`
+
+Login:
+`http://localhost/NUcare_Health_system/frontend/auth/login.php`
+
+Verify the actual environment and paths before proceeding.
+
+Inspect the frontend, backend, database schema, authentication, role permissions, AJAX endpoints, existing Playwright scripts, and business logic.
+
+Reuse useful logic from my existing Medicine, Records, Reports, and other Codegen tests. Refactor rather than blindly duplicate them.
+
+Use environment variables for credentials. Discover the authorized test accounts for Admin, Nurse/Medical Staff, and Student. Never hardcode credentials into committed source files.
+
+## 2. CLEAN TESTING ARCHITECTURE
+
+Organize the test suite approximately as follows, adjusting to the actual system modules:
+
+```text
+Auto TestSCcript/
+├── tests/
+│   ├── admin/
+│   │   ├── authentication.spec.js
+│   │   ├── dashboard.spec.js
+│   │   ├── user-management.spec.js
+│   │   ├── booking-management.spec.js
+│   │   ├── reports.spec.js
+│   │   └── validation.spec.js
+│   ├── nurse/
+│   │   ├── authentication.spec.js
+│   │   ├── dashboard.spec.js
+│   │   ├── appointments.spec.js
+│   │   ├── consultations.spec.js
+│   │   ├── medicine.spec.js
+│   │   ├── records.spec.js
+│   │   ├── reports.spec.js
+│   │   └── validation.spec.js
+│   ├── student/
+│   │   ├── authentication.spec.js
+│   │   ├── dashboard.spec.js
+│   │   ├── profile.spec.js
+│   │   ├── booking.spec.js
+│   │   ├── history.spec.js
+│   │   └── validation.spec.js
+│   ├── end-to-end/
+│   │   ├── booking-lifecycle.spec.js
+│   │   ├── consultation-lifecycle.spec.js
+│   │   ├── medicine-dispensing.spec.js
+│   │   └── cross-role-workflow.spec.js
+│   ├── security/
+│   │   ├── role-access.spec.js
+│   │   ├── session.spec.js
+│   │   └── input-validation.spec.js
+│   └── regression/
+├── pages/
+├── fixtures/
+├── helpers/
+├── test-data/
+├── scripts/
+├── playwright.config.js
+├── package.json
+├── .env.example
+├── .gitignore
+├── TEST-COVERAGE.md
+├── BUG-REPORT.md
+├── TEST-RESULTS.md
+└── README.md
+```
+
+Only create files for actual supported functionality. Discover additional modules and include them. Avoid empty files, excessive abstraction, and unnecessary duplication.
+
+## 3. COMPLETE ROLE-BASED TESTING
+
+Test every accessible module, page, form, button, filter, modal, table, action, and workflow.
+
+### ADMIN
+
+Test all available administrative functions, including:
+
+- Login, logout, dashboard, statistics
+- User management and role assignment
+- Account creation, editing, activation and deactivation
+- Search, filters, sorting, pagination
+- Booking and schedule management
+- System configuration
+- Reports, printing and exports
+- Permissions and restricted actions
+- Invalid operations and error handling
+
+### NURSE / MEDICAL STAFF
+
+Test all available clinical functions, including:
+
+- Login, logout, dashboard
+- Appointment and booking management
+- Patient queues
+- Consultation lifecycle
+- Patient medical records
+- Patient information
+- Family history
+- Medical history
+- Medicine inventory
+- Medicine dispensing
+- Stock deductions and calculations
+- Search, filters, sorting, pagination
+- Reports and PDF exports
+- Validation and error handling
+
+Preserve and improve the coverage in my existing Medicine, Records and Reports scripts.
+
+### STUDENT
+
+Test all available student functions, including:
+
+- Login, logout, dashboard
+- Profile and personal information
+- Appointment booking
+- Date and time selection
+- Available schedules
+- Appointment confirmation
+- Cancellation and rescheduling
+- Booking status
+- Notifications
+- Medical or appointment history
+- Restrictions and validation
+
+Act like a real student using the system, not simply a script checking whether buttons exist.
+
+## 4. REAL CROSS-ROLE END-TO-END TESTING
+
+This is the highest priority.
+
+Use separate authenticated browser contexts for Admin, Nurse and Student. Execute complete interconnected workflows and verify that changes propagate correctly between roles.
+
+Example booking lifecycle, adapted to actual system rules:
+
+1. Admin configures an available schedule if supported.
+2. Student logs in.
+3. Student selects a valid date and time.
+4. Student submits a booking.
+5. Verify booking persistence.
+6. Nurse logs in.
+7. Nurse locates the exact booking.
+8. Nurse processes the booking according to actual permitted transitions.
+9. Student sees the updated status.
+10. Nurse begins and completes consultation.
+11. Nurse records findings and dispenses medicine if supported.
+12. Verify inventory deductions.
+13. Verify patient history.
+14. Verify student-visible information.
+15. Verify relevant admin/nurse reports and dashboard statistics.
+16. Verify data remains correct after reload and re-login.
+17. Safely clean up test-created data.
+
+Also test rejected bookings, cancellations, rescheduling, unavailable slots, duplicate booking attempts, conflicting schedules, invalid state transitions and concurrent booking attempts.
+
+Do not assume workflow stages that do not exist. Derive the actual state machine from the application.
+
+## 5. BUSINESS LOGIC VERIFICATION
+
+Do not test only whether the UI works.
+
+Verify whether the system produces the CORRECT result.
+
+Examples:
+
+- Booking cannot exceed schedule capacity.
+- Duplicate or conflicting bookings follow intended business rules.
+- Invalid status transitions are rejected.
+- Students cannot access other students' private records.
+- Nurses cannot perform unauthorized admin actions.
+- Medicine quantities and stock deductions are mathematically correct.
+- Medicine cannot be dispensed beyond available stock.
+- Expired medicine follows actual approved business rules.
+- Cancelled or completed records are handled consistently.
+- Reports match underlying transactions.
+- Dashboard statistics match actual records.
+- Date, time, age, quantity and other calculations are accurate.
+- Failed operations do not leave partially saved or inconsistent records.
+
+Inspect frontend validation, backend enforcement and database persistence.
+
+If a business rule is unclear, document the ambiguity rather than inventing an expected result.
+
+## 6. NEGATIVE TESTING AND ERROR TRAPS
+
+For every relevant form and workflow, test valid inputs, invalid inputs, boundaries and unexpected interactions.
+
+Include:
+
+- Empty required fields
+- Invalid credentials
+- Invalid dates and date ranges
+- Past dates and unavailable schedules
+- Zero and negative quantities
+- Extremely large values
+- Long text
+- Whitespace-only values
+- Invalid formats
+- Duplicate records
+- Unexpected characters
+- Double-click submissions
+- Rapid repeated requests
+- Session expiration
+- Refresh during transactions
+- Cancelled forms
+- Back-button behavior
+- Network failures
+- Server errors
+- Empty database results
+- Unauthorized direct page/API access
+
+Verify meaningful error messages, rejected invalid operations, absence of duplicate submissions, and correct database state after failure.
+
+Perform non-destructive security checks only against the authorized local test environment.
+
+Do not confuse browser validation with backend validation. Verify both independently.
+
+## 7. PLAYWRIGHT CODE QUALITY
+
+Use production-quality Playwright practices.
+
+- Stable semantic selectors or existing reliable IDs
+- Exact locators where needed
+- Reusable authentication fixtures
+- Page Objects when they reduce duplication
+- Reusable test data factories
+- Unique UUID-based test records
+- Event-driven waits
+- `expect()` assertions
+- `test.step()` for readable test execution
+- API response validation
+- Reload and persistence verification
+- Independent tests wherever possible
+- Separate browser contexts for different roles
+- Guaranteed cleanup using fixtures and try/finally
+
+Avoid:
+
+- Hardcoded arbitrary delays
+- Fragile generated selectors
+- Unnecessary `waitForTimeout()`
+- Excessive timeout increases
+- Randomly selecting real patient records
+- Blind `.first()` or `.nth()` for destructive actions
+- Hardcoded credentials
+- Tests that pass without meaningful assertions
+- Mocking successful responses merely to pass tests
+
+Example execution logging:
+
+```text
+START → STUDENT BOOKING
+PASS  → Valid schedule selected
+PASS  → Booking created
+PASS  → Booking persisted
+
+START → NURSE PROCESSING
+PASS  → Booking received
+PASS  → Consultation completed
+
+START → ADMIN VERIFICATION
+PASS  → Report totals match
+```
+
+## 8. AUTOMATIC ERROR DETECTION
+
+Capture and investigate:
+
+- Browser console errors
+- Unhandled JavaScript exceptions
+- Failed network requests
+- Unexpected HTTP 4xx/5xx responses
+- PHP warnings and fatal errors
+- AJAX failures
+- Invalid JSON responses
+- Database-related errors
+- Broken links
+- Unexpected redirects
+- Incorrect loading states
+- Unresponsive buttons
+
+Distinguish deliberately triggered errors in negative tests from unexpected system failures.
+
+Capture screenshots, traces, videos and relevant sanitized logs when tests fail.
+
+## 9. TEST DATA SAFETY
+
+Use an isolated local test database containing synthetic users, patients, medicines and appointments.
+
+Never modify real student medical records, existing patient information or production data.
+
+Use unique test identifiers and track every record created by automation.
+
+Clean up only records belonging to the current test run.
+
+Do not execute broad SQL DELETE, TRUNCATE, DROP or database-reset operations against existing databases.
+
+If a safe test environment cannot be established, continue read-only tests and report which mutation tests are blocked.
+
+Do not expose medical records or credentials in test reports, screenshots or logs.
+
+## 10. EXECUTION MODES
+
+Provide convenient npm commands:
+
+```bash
+npm run test:all
+npm run test:admin
+npm run test:nurse
+npm run test:student
+npm run test:e2e
+npm run test:security
+npm run test:regression
+npm run test:headed
+npm run test:debug
+npm run test:report
+```
+
+Support:
+
+- Full automated execution
+- Visible headed demonstration
+- Configurable slow motion
+- Fast headless regression
+- Individual module execution
+- Cross-role end-to-end execution
+- HTML reporting
+
+Use zero or minimal slowMo for normal execution and approximately 500–700ms for optional demonstration mode.
+
+Run independent tests efficiently in parallel where safe. Run dependent workflows sequentially.
+
+The complete suite must continue testing independent modules even if one test fails.
+
+## 11. BUG DETECTION AND REGRESSION
+
+When a test fails, determine whether the cause is:
+
+- Incorrect test implementation
+- Invalid selector
+- Test environment problem
+- Missing test data
+- Flaky behavior
+- Frontend bug
+- Backend bug
+- Database inconsistency
+- Business logic error
+- Authorization vulnerability
+
+Do not weaken assertions just to make tests pass.
+
+Correct test-code issues directly. Document application defects with reproducible evidence. Preserve application behavior unless a source-code fix is explicitly authorized.
+
+For confirmed fixes, rerun the failing test and related regression tests.
+
+## 12. TEST REPORTING
+
+Maintain:
+
+### TEST-COVERAGE.md
+
+List every discovered module, workflow, role, test case and coverage status.
+
+### BUG-REPORT.md
+
+For each defect, include:
+
+- Bug ID
+- Severity
+- Affected role/module
+- Steps to reproduce
+- Expected behavior
+- Actual behavior
+- Root cause if verified
+- Evidence
+- Suggested fix
+- Status
+
+### TEST-RESULTS.md
+
+Include actual:
+
+- Total tests
+- Passed
+- Failed
+- Skipped
+- Blocked
+- Execution time
+- Coverage by role
+- Cross-role workflow results
+- Business logic findings
+- Security findings
+- Remaining issues
+
+Never fabricate passing results.
+
+## 13. AUTONOMOUS EXECUTION
+
+Start immediately.
+
+Inspect the existing application and tests, build a coverage matrix, establish safe test data, implement missing tests, execute them, diagnose failures, and continue through all roles.
+
+Execution sequence:
+
+1. Inspect system and existing scripts.
+2. Discover all features and business rules.
+3. Establish safe test environment.
+4. Refactor existing test architecture.
+5. Test Admin.
+6. Test Nurse.
+7. Test Student.
+8. Test interconnected booking and consultation workflows.
+9. Test business logic and edge cases.
+10. Test authorization and error handling.
+11. Run complete regression suite.
+12. Generate final reports.
+
+Do not require me to manually record actions using Playwright Codegen.
+
+Do not stop after generating files or after the first passing test.
+
+Do not repeatedly ask for permission for routine authorized local testing.
+
+Continue autonomously through all independently testable modules until the full suite has been executed or genuine blockers are documented.
+
+Keep output concise, reuse existing code, avoid unnecessary dependencies, and minimize repeated repository analysis to conserve Codex usage.
+
+FINAL GOAL:
+
+A complete, clean, maintainable, reusable, fully automated Playwright QA testing framework that tests the entire NU Care Health System from Admin to Nurse to Student, validates real interconnected workflows, detects error traps, verifies business logic, and produces reliable evidence of the system's quality.`

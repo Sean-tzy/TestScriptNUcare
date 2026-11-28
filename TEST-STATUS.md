@@ -1,0 +1,192 @@
+# Resume checkpoint
+
+Source: C:/laragon/www/NUcare_Health_system
+Last completed phase: safe boundary and synthetic backend regression execution.
+Result: 65 passed, 0 failed, 1 blocked placeholder. Full plan INCOMPLETE.
+
+Read TEST-RESULTS.md and BUG-REPORT.md before resuming. Original samples remain outside configured test discovery. Do not run them on nucaredb.
+
+Next: establish a separate workspace-hosted application instance and empty synthetic database; adapt all hardcoded connection paths there; provision synthetic Admin/Nurse/Student fixtures via environment credentials; port medicine/records/reports samples with tracked exact-ID cleanup; implement and run authenticated workflows and full booking state transitions. Verify related inventory cleanup from initial run UUID noted in results before new mutations.
+
+Repeat safe suite: npm.cmd run test:all. Target folders with test:admin, test:nurse, test:student, test:e2e, test:security, test:regression.
+
+Latest verification: headed suite completed, 65 passed / 1 skipped, 18.7 seconds. Full authenticated workflow implementation remains outstanding.
+
+Visible demonstration completed: npm.cmd run test:demo; 2 passed in 35.8 seconds, headed, one worker, 650ms slowMo. Nurse filters/form cancellation and student login/reload/logout covered. Scripts organized by role; original recordings moved to samples/legacy. Full isolated lifecycle remains outstanding.
+
+Active expansion: isolated app localhost:8097, schema-only database with synthetic fixtures. Registration and consultation persistence passed. Email SMTP response success; timezone assertion corrected to PHP clock. Admin deactivate/reactivate passed. Past-date and duplicate-slot backend booking tests failed; investigating confirmed defects. Continuous headed batches in progress.
+
+2026-11-28T06:22:34.509Z | failed | Visible cross-role booking: nurse opens schedule, student books, nurse approves, student verifies
+2026-11-28T06:22:47.390Z | passed | Medicine dispensing: normal deduction
+2026-11-28T06:22:56.039Z | passed | Medicine dispensing: insufficient stock rollback
+2026-11-28T06:23:06.241Z | failed | Medicine dispensing: expired stock rejection
+2026-11-28T06:23:27.812Z | failed | Medicine dispensing: completed visit replay
+2026-11-28T06:24:34.148Z | passed | NU Care Medicine lifecycle
+2026-11-28T06:24:47.087Z | passed | Reports filters, totals, search, date validation, and real PDF export
+2026-11-28T06:25:45.626Z | failed | Admin imports a valid synthetic CSV and sees persisted enrollment
+2026-11-28T06:26:20.738Z | failed | Visible cross-role booking: nurse opens schedule, student books, nurse approves, student verifies
+2026-11-28T06:26:37.656Z | failed | Nurse searches records, opens all history tabs, creates/edits/deletes family history
+2026-11-28T06:26:54.875Z | failed | Nurse changes password, signs in again, and rejects incorrect current password
+2026-11-28T06:27:03.440Z | failed | student cannot escalate role assignments or read unauthorized patient records
+2026-11-28T06:27:11.287Z | passed | nurse cannot escalate role assignments or read unauthorized patient records
+2026-11-28T06:28:51.016Z | failed | Visible cross-role booking: nurse opens schedule, student books, nurse approves, student verifies
+2026-11-28T06:29:25.496Z | failed | Nurse finds a patient, records vitals, completes consultation and verifies persistence
+2026-11-28T06:29:52.361Z | failed | Nurse searches records, opens all history tabs, creates/edits/deletes family history
+2026-11-28T06:30:05.834Z | failed | Nurse changes password, signs in again, and rejects incorrect current password
+2026-11-28T06:30:12.955Z | failed | student cannot escalate role assignments or read unauthorized patient records
+2026-11-28T06:30:20.132Z | passed | nurse cannot escalate role assignments or read unauthorized patient records
+2026-11-28T10:59:31.282Z | passed | Nurse finds a patient, records vitals, completes consultation and verifies persistence
+2026-11-28T10:59:51.523Z | passed | Nurse searches records, opens all history tabs, creates/edits/deletes family history
+2026-11-28T11:00:25.000Z | passed | Clinical service UI and persistence: Physical Examination
+2026-11-28T11:00:42.292Z | passed | Clinical service UI and persistence: Dental
+2026-11-28T11:00:59.479Z | passed | Clinical service UI and persistence: Wound Care
+2026-11-28T11:01:17.721Z | passed | Clinical service UI and persistence: Sent Home
+2026-11-28T11:01:40.940Z | passed | Clinical service UI and persistence: Medical Certificate
+2026-11-28T11:01:44.293Z | passed | Booking backend lifecycle with separate role sessions: approve
+2026-11-28T11:02:00.226Z | passed | Booking backend lifecycle with separate role sessions: decline
+2026-11-28T11:02:15.591Z | passed | Booking backend lifecycle with separate role sessions: reschedule accepted
+2026-11-28T11:02:32.422Z | passed | Booking backend lifecycle with separate role sessions: reschedule declined
+2026-11-28T11:02:44.465Z | failed | Session cookie protection, inactivity expiry, and rejected cross-site mutation
+2026-11-28T11:02:49.080Z | failed | Booking backend lifecycle with separate role sessions: cancelled cannot be approved
+2026-11-28T11:03:04.650Z | failed | Dashboard KPI totals, daily/weekly/monthly trends, notifications and failed-request recovery
+2026-11-28T11:05:30.071Z | failed | Super Admin assigns and revokes permission on an isolated test role
+2026-11-28T11:05:46.119Z | passed | Dashboard KPI totals, daily/weekly/monthly trends, notifications and failed-request recovery
+Clinical service batch: all 5 passed (PE, Dental, Wound Care, Sent Home, Certificate PDF). Normal consultation + dispensing and records family-history CRUD passed. Booking approve/decline/reschedule backend paths passed; cancelled-to-approved transition is confirmed bug. Original-deployment cookie attributes verified without reading patient data.
+
+2026-11-28T11:06:11.213Z | failed | Register Guard walk-in without School ID through consultation UI
+2026-11-28T11:06:43.817Z | failed | Register Visitor walk-in without School ID through consultation UI
+2026-11-28T11:07:15.885Z | failed | Register ROMAC walk-in without School ID through consultation UI
+2026-11-28T11:07:41.652Z | failed | Super Admin assigns and revokes permission on unused synthetic Faculty role
+2026-11-28T11:07:41.782Z | failed | Session cookie protection, inactivity expiry, and rejected cross-site mutation
+2026-11-28T11:07:56.282Z | passed | Term lifecycle audit previews a synthetic CSV without changing accounts
+2026-11-28T11:09:07.492Z | failed | Super Admin assigns and revokes permission on unused synthetic Faculty role
+2026-11-28T11:09:32.450Z | failed | Register Guard walk-in without School ID through consultation UI
+2026-11-28T11:09:58.037Z | failed | Register Visitor walk-in without School ID through consultation UI
+2026-11-28T11:10:28.366Z | failed | Register ROMAC walk-in without School ID through consultation UI
+
+START full-visible-2026-11-28T11-12-31-444Z � headed, one worker, slowMo 600ms, independent failures continue.
+
+2026-11-28T11:12:36.194Z | passed | Anonymous access denied: frontend/admin/audit_logs.php
+2026-11-28T11:12:36.269Z | passed | Anonymous access denied: frontend/admin/dashboard/admin_dashboard.php
+2026-11-28T11:12:36.340Z | passed | Anonymous access denied: frontend/admin/import_students.php
+2026-11-28T11:12:36.419Z | passed | Anonymous access denied: frontend/admin/rbac_management.php
+2026-11-28T11:12:36.470Z | passed | Anonymous access denied: frontend/admin/reports.php
+2026-11-28T11:12:36.520Z | passed | Anonymous access denied: frontend/admin/upload_students.php
+2026-11-28T11:12:36.582Z | passed | Anonymous access denied: frontend/admin/user_management.php
+2026-11-28T11:12:55.053Z | passed | Admin searches exact account, deactivates it, verifies login rejection, and reactivates it
+2026-11-28T11:13:02.327Z | passed | admin: audit-logs loads after login, survives reload, and exposes usable controls
+2026-11-28T11:13:09.093Z | passed | admin: dashboard loads after login, survives reload, and exposes usable controls
+2026-11-28T11:13:14.872Z | passed | Admin is denied Super Admin-only permission management
+2026-11-28T11:13:29.873Z | passed | Super Admin assigns and revokes permission on unused synthetic Faculty role
+2026-11-28T11:13:37.083Z | passed | admin: reports loads after login, survives reload, and exposes usable controls
+2026-11-28T11:13:47.385Z | failed | Admin imports a valid synthetic CSV and sees persisted enrollment
+2026-11-28T11:14:00.972Z | passed | Student import rejects GET and missing upload without changing records
+2026-11-28T11:14:09.103Z | passed | admin: student-upload loads after login, survives reload, and exposes usable controls
+2026-11-28T11:14:17.033Z | passed | admin: user-management loads after login, survives reload, and exposes usable controls
+2026-11-28T11:15:01.900Z | failed | Visible cross-role booking: nurse opens schedule, student books, nurse approves, student verifies
+2026-11-28T11:15:23.319Z | passed | Booking backend lifecycle with separate role sessions: approve
+2026-11-28T11:15:38.829Z | passed | Booking backend lifecycle with separate role sessions: decline
+2026-11-28T11:15:53.813Z | passed | Booking backend lifecycle with separate role sessions: reschedule accepted
+2026-11-28T11:16:09.609Z | passed | Booking backend lifecycle with separate role sessions: reschedule declined
+2026-11-28T11:16:24.017Z | failed | Booking backend lifecycle with separate role sessions: cancelled cannot be approved
+2026-11-28T11:16:26.131Z | passed | Anonymous access denied: frontend/medical_staff/consultation/consultation.php
+2026-11-28T11:16:26.223Z | passed | Anonymous access denied: frontend/medical_staff/dashboard/medical_staff_dashboard.php
+2026-11-28T11:16:26.310Z | passed | Anonymous access denied: frontend/medical_staff/medicine/medicine.php
+2026-11-28T11:16:26.408Z | passed | Anonymous access denied: frontend/medical_staff/records/records.php
+2026-11-28T11:16:26.464Z | passed | Anonymous access denied: frontend/medical_staff/reports/reports.php
+2026-11-28T11:16:26.521Z | passed | Anonymous access denied: frontend/medical_staff/schedule/schedule.php
+2026-11-28T11:16:26.603Z | passed | Anonymous access denied: frontend/medical_staff/settings/my_profile.php
+2026-11-28T11:16:26.665Z | passed | Anonymous access denied: frontend/medical_staff/settings/settings.php
+2026-11-28T11:16:58.490Z | passed | Clinical service UI and persistence: Physical Examination
+2026-11-28T11:17:16.241Z | passed | Clinical service UI and persistence: Dental
+2026-11-28T11:17:35.454Z | passed | Clinical service UI and persistence: Wound Care
+2026-11-28T11:17:57.971Z | passed | Clinical service UI and persistence: Sent Home
+2026-11-28T11:18:17.342Z | passed | Clinical service UI and persistence: Medical Certificate
+2026-11-28T11:18:49.318Z | passed | Nurse finds a patient, records vitals, completes consultation and verifies persistence
+2026-11-28T11:19:00.825Z | passed | Dashboard KPI totals, daily/weekly/monthly trends, notifications and failed-request recovery
+2026-11-28T11:19:07.782Z | passed | nurse: dashboard loads after login, survives reload, and exposes usable controls
+2026-11-28T11:19:16.633Z | passed | Medicine dispensing: normal deduction
+2026-11-28T11:19:25.793Z | passed | Medicine dispensing: insufficient stock rollback
+2026-11-28T11:19:35.111Z | failed | Medicine dispensing: expired stock rejection
+2026-11-28T11:19:51.676Z | failed | Medicine dispensing: completed visit replay
+2026-11-28T11:20:02.930Z | passed | Term lifecycle audit previews a synthetic CSV without changing accounts
+2026-11-28T11:21:06.048Z | passed | NU Care Medicine lifecycle
+2026-11-28T11:21:22.082Z | passed | Nurse medicine � visible filters and form cancellation
+2026-11-28T11:21:28.319Z | passed | nurse: profile loads after login, survives reload, and exposes usable controls
+2026-11-28T11:21:45.706Z | passed | Nurse searches records, opens all history tabs, creates/edits/deletes family history
+2026-11-28T11:21:51.972Z | passed | nurse: records loads after login, survives reload, and exposes usable controls
+2026-11-28T11:22:04.237Z | passed | Reports filters, totals, search, date validation, and real PDF export
+2026-11-28T11:22:10.549Z | passed | nurse: reports loads after login, survives reload, and exposes usable controls
+2026-11-28T11:22:17.163Z | passed | nurse: schedule loads after login, survives reload, and exposes usable controls
+2026-11-28T11:22:27.607Z | failed | Nurse changes password, signs in again, and rejects incorrect current password
+2026-11-28T11:22:39.204Z | passed | nurse: settings loads after login, survives reload, and exposes usable controls
+2026-11-28T11:22:59.242Z | failed | Register Guard walk-in without School ID through consultation UI
+2026-11-28T11:23:22.505Z | failed | Register Visitor walk-in without School ID through consultation UI
+2026-11-28T11:23:45.481Z | failed | Register ROMAC walk-in without School ID through consultation UI
+2026-11-28T11:23:46.723Z | passed | dashboard-periods existing synthetic regression
+2026-11-28T11:23:47.074Z | passed | record-affiliation existing synthetic regression
+2026-11-28T11:23:47.453Z | passed | clinic-reports existing synthetic regression
+2026-11-28T11:23:50.503Z | passed | clinic-report-pdf existing synthetic regression
+2026-11-28T11:23:50.622Z | passed | get anonymous denied: backend/ajax/consultation/create_transaction.ajax.php
+2026-11-28T11:23:50.663Z | passed | post anonymous denied: backend/ajax/consultation/create_transaction.ajax.php
+2026-11-28T11:23:50.698Z | passed | get anonymous denied: backend/ajax/consultation/get_transaction.ajax.php
+2026-11-28T11:23:50.744Z | passed | post anonymous denied: backend/ajax/consultation/get_transaction.ajax.php
+2026-11-28T11:23:50.780Z | passed | get anonymous denied: backend/ajax/consultation/list_transactions.ajax.php
+2026-11-28T11:23:50.822Z | passed | post anonymous denied: backend/ajax/consultation/list_transactions.ajax.php
+2026-11-28T11:23:50.852Z | passed | get anonymous denied: backend/ajax/consultation/patient_search.ajax.php
+2026-11-28T11:23:50.894Z | passed | post anonymous denied: backend/ajax/consultation/patient_search.ajax.php
+2026-11-28T11:23:50.931Z | passed | get anonymous denied: backend/ajax/consultation/save_consultation.ajax.php
+2026-11-28T11:23:50.972Z | passed | post anonymous denied: backend/ajax/consultation/save_consultation.ajax.php
+2026-11-28T11:23:51.010Z | passed | get anonymous denied: backend/ajax/consultation/search_medicine.ajax.php
+2026-11-28T11:23:51.038Z | passed | post anonymous denied: backend/ajax/consultation/search_medicine.ajax.php
+2026-11-28T11:23:51.080Z | passed | get anonymous denied: backend/ajax/consultation/serve_attachment.ajax.php
+2026-11-28T11:23:51.109Z | passed | post anonymous denied: backend/ajax/consultation/serve_attachment.ajax.php
+2026-11-28T11:23:51.148Z | passed | get anonymous denied: backend/ajax/Dashboard.ajax.php
+2026-11-28T11:23:51.185Z | passed | post anonymous denied: backend/ajax/Dashboard.ajax.php
+2026-11-28T11:23:51.219Z | passed | get anonymous denied: backend/ajax/dashboard_logbook.ajax.php
+2026-11-28T11:23:51.259Z | passed | post anonymous denied: backend/ajax/dashboard_logbook.ajax.php
+2026-11-28T11:23:51.297Z | passed | get anonymous denied: backend/ajax/dashboard_stats.ajax.php
+2026-11-28T11:23:51.339Z | passed | post anonymous denied: backend/ajax/dashboard_stats.ajax.php
+2026-11-28T11:23:51.374Z | passed | get anonymous denied: backend/ajax/get_patient_record.ajax.php
+2026-11-28T11:23:51.418Z | passed | post anonymous denied: backend/ajax/get_patient_record.ajax.php
+2026-11-28T11:23:51.451Z | passed | get anonymous denied: backend/ajax/get_records.ajax.php
+2026-11-28T11:23:51.483Z | passed | post anonymous denied: backend/ajax/get_records.ajax.php
+2026-11-28T11:23:51.517Z | passed | get anonymous denied: backend/ajax/medical_staff_reports.ajax.php
+2026-11-28T11:23:51.547Z | passed | post anonymous denied: backend/ajax/medical_staff_reports.ajax.php
+2026-11-28T11:23:51.581Z | passed | get anonymous denied: backend/ajax/medicine_ajax.php
+2026-11-28T11:23:51.613Z | passed | post anonymous denied: backend/ajax/medicine_ajax.php
+2026-11-28T11:23:51.644Z | passed | get anonymous denied: backend/ajax/rbac_get_permissions.ajax.php
+2026-11-28T11:23:51.682Z | passed | post anonymous denied: backend/ajax/rbac_get_permissions.ajax.php
+2026-11-28T11:23:51.721Z | passed | get anonymous denied: backend/ajax/rbac_save_permissions.ajax.php
+2026-11-28T11:23:51.749Z | passed | post anonymous denied: backend/ajax/rbac_save_permissions.ajax.php
+2026-11-28T11:23:51.777Z | passed | get anonymous denied: backend/ajax/records_patient_info_save.ajax.php
+2026-11-28T11:23:51.806Z | passed | post anonymous denied: backend/ajax/records_patient_info_save.ajax.php
+2026-11-28T11:23:51.835Z | passed | get anonymous denied: backend/ajax/register_walkin.ajax.php
+2026-11-28T11:23:51.863Z | passed | post anonymous denied: backend/ajax/register_walkin.ajax.php
+2026-11-28T11:23:51.893Z | passed | get anonymous denied: backend/ajax/schedule.ajax.php
+2026-11-28T11:23:51.925Z | passed | post anonymous denied: backend/ajax/schedule.ajax.php
+2026-11-28T11:24:02.081Z | failed | student cannot escalate role assignments or read unauthorized patient records
+2026-11-28T11:24:11.057Z | passed | nurse cannot escalate role assignments or read unauthorized patient records
+2026-11-28T11:24:11.229Z | passed | empty credentials rejected by backend
+2026-11-28T11:24:14.329Z | passed | login required fields and error-free rendering
+2026-11-28T11:24:20.155Z | failed | Session cookie protection, inactivity expiry, and rejected cross-site mutation
+2026-11-28T11:24:21.228Z | passed | Anonymous access denied: frontend/student/dashboard/my_records.php
+2026-11-28T11:24:21.270Z | passed | Anonymous access denied: frontend/student/dashboard/my_schedule.php
+2026-11-28T11:24:21.311Z | passed | Anonymous access denied: frontend/student/dashboard/patient_dashboard.php
+2026-11-28T11:24:21.373Z | passed | Anonymous access denied: frontend/student/dashboard/profile.php
+2026-11-28T11:24:21.411Z | passed | Anonymous access denied: frontend/student/dashboard/student_dashboard.php
+2026-11-28T11:24:21.448Z | passed | Anonymous access denied: frontend/student/dashboard/update_password.php
+2026-11-28T11:24:31.187Z | passed | Student login and logout � visible demonstration
+2026-11-28T11:24:39.018Z | failed | Booking backend rejects past date
+2026-11-28T11:24:50.734Z | failed | Booking backend rejects duplicate occupied slot
+2026-11-28T11:25:01.227Z | passed | student: dashboard loads after login, survives reload, and exposes usable controls
+2026-11-28T11:25:07.750Z | passed | student: history loads after login, survives reload, and exposes usable controls
+2026-11-28T11:25:20.534Z | passed | Forgot password submits a real reset email for the synthetic account
+2026-11-28T11:25:31.115Z | passed | Reset password UI changes credentials; old password and token reuse rejected
+2026-11-28T11:25:31.334Z | passed | Unknown email and invalid reset token rejected
+2026-11-28T11:25:40.779Z | failed | Student profile saves and reloads without deleting existing family history
+2026-11-28T11:25:50.843Z | passed | student: profile loads after login, survives reload, and exposes usable controls
+2026-11-28T11:26:00.865Z | passed | Create account through registration form and verify database role
+2026-11-28T11:26:01.751Z | passed | Registration backend rejects invalid inputs without creating a user
+2026-11-28T11:26:08.332Z | passed | student: schedule loads after login, survives reload, and exposes usable controls
+END full-visible-2026-11-28T11-12-31-444Z {"startTime":"2026-11-28T11:12:33.236Z","duration":815954.657,"expected":109,"skipped":0,"unexpected":14,"flaky":0}

@@ -1,0 +1,1 @@
+const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));p.scripts['test:visible']='node scripts/run-visible.cjs';p.scripts['test:headed']='node scripts/run-visible.cjs';p.scripts['test:resume']='playwright test --last-failed --headed --workers=1';fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');

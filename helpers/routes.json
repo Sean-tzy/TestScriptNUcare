@@ -1,0 +1,23 @@
+[
+  "frontend/admin/audit_logs.php",
+  "frontend/admin/dashboard/admin_dashboard.php",
+  "frontend/admin/import_students.php",
+  "frontend/admin/rbac_management.php",
+  "frontend/admin/reports.php",
+  "frontend/admin/upload_students.php",
+  "frontend/admin/user_management.php",
+  "frontend/medical_staff/consultation/consultation.php",
+  "frontend/medical_staff/dashboard/medical_staff_dashboard.php",
+  "frontend/medical_staff/medicine/medicine.php",
+  "frontend/medical_staff/records/records.php",
+  "frontend/medical_staff/reports/reports.php",
+  "frontend/medical_staff/schedule/schedule.php",
+  "frontend/medical_staff/settings/my_profile.php",
+  "frontend/medical_staff/settings/settings.php",
+  "frontend/student/dashboard/my_records.php",
+  "frontend/student/dashboard/my_schedule.php",
+  "frontend/student/dashboard/patient_dashboard.php",
+  "frontend/student/dashboard/profile.php",
+  "frontend/student/dashboard/student_dashboard.php",
+  "frontend/student/dashboard/update_password.php"
+]

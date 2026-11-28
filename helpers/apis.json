@@ -1,0 +1,21 @@
+[
+  "backend/ajax/consultation/create_transaction.ajax.php",
+  "backend/ajax/consultation/get_transaction.ajax.php",
+  "backend/ajax/consultation/list_transactions.ajax.php",
+  "backend/ajax/consultation/patient_search.ajax.php",
+  "backend/ajax/consultation/save_consultation.ajax.php",
+  "backend/ajax/consultation/search_medicine.ajax.php",
+  "backend/ajax/consultation/serve_attachment.ajax.php",
+  "backend/ajax/Dashboard.ajax.php",
+  "backend/ajax/dashboard_logbook.ajax.php",
+  "backend/ajax/dashboard_stats.ajax.php",
+  "backend/ajax/get_patient_record.ajax.php",
+  "backend/ajax/get_records.ajax.php",
+  "backend/ajax/medical_staff_reports.ajax.php",
+  "backend/ajax/medicine_ajax.php",
+  "backend/ajax/rbac_get_permissions.ajax.php",
+  "backend/ajax/rbac_save_permissions.ajax.php",
+  "backend/ajax/records_patient_info_save.ajax.php",
+  "backend/ajax/register_walkin.ajax.php",
+  "backend/ajax/schedule.ajax.php"
+]
